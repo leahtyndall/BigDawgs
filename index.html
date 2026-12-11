@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawg Points</title>
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#1e1e1e;--line:#2c2c2c;--ink:#f4f1ea;--mute:#a39e94;--ball:#d7f23c;--hot:#ff5a36;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:800}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.btn{background:var(--ball);color:#121212}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.danger{background:transparent;border:2px solid var(--hot);color:var(--hot)}
+input,textarea{width:100%;background:#0b0b0b;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+textarea{resize:vertical;min-height:84px}
+label{display:block;font-weight:600;margin:14px 0 6px;color:var(--mute);font-size:14px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SETUP NEEDED -->
+<style>
+#setup{padding:40px 0}
+#setup code{background:#0b0b0b;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+</style>
+<section id="setup" class="wrap hide">
+  <h1 style="font-size:36px;color:var(--ball)">Almost there</h1>
+  <p>Paste your Firebase config into <code>firebaseConfig</code> near the bottom of <code>index.html</code>, then push to GitHub again.</p>
+</section>
+
+<!-- JOIN -->
+<style>
+#join{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+.hero{background:var(--ball);color:#121212;padding:56px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(52px,16vw,88px)}
+.hero p{font-weight:600;margin:12px 0 0;max-width:30ch}
+.hero svg{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.95}
+.joinform{padding:28px 0 40px}
+.joinform button{width:100%;margin-top:22px;font-size:18px}
+</style>
+<section id="join" class="hide">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Dawg<br>Points</h1>
+      <p>Set your mates challenges. Earn points. Be top dog.</p>
+    </div>
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#121212"/><circle cx="100" cy="100" r="84" fill="#c5e02a"/><path d="M28 60c40 24 40 56 0 80M172 60c-40 24-40 56 0 80" stroke="#f4f1ea" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
+  </div>
+  <form class="wrap joinform" id="joinForm">
+    <label for="nameIn">Your name</label>
+    <input id="nameIn" maxlength="20" autocomplete="nickname" placeholder="e.g. Leah" required>
+    <label for="groupIn">Group code</label>
+    <input id="groupIn" maxlength="24" placeholder="e.g. friday" required>
+    <p class="muted" style="font-size:14px;margin:8px 0 0">Everyone types the same group code. Use your same name to get back in on another phone.</p>
+    <button class="btn" type="submit">Let's go</button>
+  </form>
+</section>
+
+<!-- APP -->
+<style>
+#app header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.top h2{font-size:22px;color:var(--ball)}
+.me{text-align:right;font-size:14px}
+.me b{font-family:"Bowlby One";font-weight:400;font-size:22px;color:var(--ball);display:block;line-height:1}
+.tabs{display:flex;gap:6px;padding-bottom:10px}
+.tabs button{flex:1;background:var(--card);color:var(--mute);position:relative}
+.tabs button[aria-selected=true]{background:var(--ink);color:#121212}
+.dot{position:absolute;top:6px;right:10px;background:var(--hot);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;line-height:20px;padding:0 5px}
+main{padding:18px 0 60px}
+.sec{font-size:13px;font-weight:800;color:var(--mute);margin:22px 0 10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left;font-weight:400}
+.rank{font-family:"Bowlby One";width:30px;text-align:center;color:var(--mute);flex:none}
+.row.first{background:var(--ball);color:#121212}
+.row.first .rank,.row.first .sub{color:#121212}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#121212;flex:none}
+.who{flex:1}
+.who strong{display:block;font-size:17px}
+.sub{font-size:13px;color:var(--mute)}
+.pts{font-family:"Bowlby One";font-size:24px;flex:none}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ball)}
+.row.first .bar{background:#0002}.row.first .bar i{background:#121212}
+.ch{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;border-left:5px solid var(--line)}
+.ch.pending{border-color:var(--hot)}.ch.accepted{border-color:var(--ball)}.ch.done{border-color:#4c4c4c;opacity:.75}.ch.declined{opacity:.5}
+.ch p{margin:4px 0 10px;font-size:17px;font-weight:600}
+.ch .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.ch .acts{display:flex;gap:8px;flex-wrap:wrap}
+.ch .acts button{flex:1}
+.badge{font-family:"Bowlby One";color:var(--ball);font-size:15px;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.feed{font-size:14px;color:var(--mute);padding:8px 0;border-bottom:1px solid var(--line)}
+.feed b{color:var(--ink)}
+</style>
+<section id="app" class="hide">
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <h2>Dawg Points</h2>
+        <div class="me"><span id="meName"></span><b id="mePts">0</b></div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabBoard" aria-selected="true">Leaderboard</button>
+        <button role="tab" id="tabMine" aria-selected="false">My challenges<span class="dot hide" id="mineDot"></span></button>
+        <button role="tab" id="tabSent" aria-selected="false">Sent</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="viewBoard">
+      <p class="hint">Tap a mate to set them a challenge.</p>
+      <div id="board"></div>
+      <div class="sec">Latest</div>
+      <div id="feed"></div>
+      <p style="margin-top:30px"><button class="ghost" id="leaveBtn">Switch name / group</button></p>
+    </div>
+    <div id="viewMine" class="hide"></div>
+    <div id="viewSent" class="hide"></div>
+  </main>
+</section>
+
+<!-- CHALLENGE SHEET -->
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;margin:auto auto 0;max-height:92svh}
+dialog::backdrop{background:#000a}
+.sheet{padding:22px 18px 28px}
+.sheet h2{font-size:28px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.presets button{background:var(--card);color:var(--ink);font-weight:600;font-size:14px;min-height:36px;padding:0 12px;border-radius:99px}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:56px;font-size:24px;background:var(--card);color:var(--ink)}
+.step output{font-family:"Bowlby One";font-size:44px;color:var(--ball);min-width:70px;text-align:center}
+.sheetacts{display:flex;gap:8px;margin-top:22px}
+.sheetacts button{flex:1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#121212;font-weight:800;padding:12px 18px;border-radius:14px;z-index:20;max-width:90vw}
+</style>
+<dialog id="sheet">
+  <form class="sheet" id="chForm" method="dialog">
+    <h2>Challenge <span id="targetName" style="color:var(--ball)"></span></h2>
+    <label for="chText">The challenge</label>
+    <textarea id="chText" maxlength="140" required placeholder="Challenge a stranger to a race"></textarea>
+    <div class="presets" id="presets"></div>
+    <label>Dawg points</label>
+    <div class="step">
+      <button type="button" id="minus" aria-label="Fewer points">−</button>
+      <output id="ptsOut">3</output>
+      <button type="button" id="plus" aria-label="More points">+</button>
+    </div>
+    <div class="sheetacts">
+      <button type="button" class="ghost" id="cancelSheet">Cancel</button>
+      <button type="submit" class="btn" id="sendBtn">Send it</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="hide" role="status"></div>
+
+<script type="module">
+// ====== PASTE YOUR FIREBASE CONFIG HERE ======
+const firebaseConfig = {
+  apiKey: "AIzaSyA1Gw-aQjX8G0MG-k5glPu3O0_rUcd-xvU",
+  authDomain: "dawg-points.firebaseapp.com",
+  projectId: "dawg-points",
+  storageBucket: "dawg-points.firebasestorage.app",
+  messagingSenderId: "964936731060",
+  appId: "1:964936731060:web:820f04b7a96e3e7e5acae1"
+};
+
+// =============================================
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, orderBy, limit, runTransaction, updateDoc, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const COLORS = ["#d7f23c","#ff5a36","#5ad1ff","#ffb4e0","#ffd23f","#8cf5b0","#c9a7ff","#ff9f43"];
+const colorFor = id => COLORS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0) % COLORS.length];
+const PRESETS = ["Challenge a stranger to a race","Get a stranger to teach you a dance move","Order a drink in an accent","Get the DJ to play a song","Do 10 push-ups right now","Start a conga line"];
+
+let db, me = null, players = {}, challenges = [], unsubs = [], target = null, pts = 3, tab = "Board";
+
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.remove("hide"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.add("hide"),2600); }
+function show(id){ for (const s of ["setup","join","app"]) $(s).classList.toggle("hide", s!==id); }
+function ago(ts){ if(!ts?.toMillis) return "just now"; const m=Math.round((Date.now()-ts.toMillis())/60000); return m<1?"just now":m<60?m+"m ago":Math.round(m/60)+"h ago"; }
+
+{
+  if (firebaseConfig.apiKey === "PASTE_ME") { show("setup"); }
+  else {
+    db = getFirestore(initializeApp(firebaseConfig));
+    let saved = null; try { saved = JSON.parse(localStorage.getItem("dawg") || "null"); } catch {}
+    if (saved?.id && saved?.group) { me = saved; start(); } else show("join");
+  }
+
+  $("joinForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("nameIn").value.trim(), group = slug($("groupIn").value), id = slug(name);
+    if (!name || !id || !group) return toast("Need a name and a group code");
+    try {
+      const ref = doc(db, "groups", group, "players", id);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) await setDoc(ref, { name, points: 0, joined: serverTimestamp() });
+      me = { id, name: snap.exists() ? snap.data().name : name, group };
+      try { localStorage.setItem("dawg", JSON.stringify(me)); } catch {}
+      start();
+    } catch (err) { console.error(err); toast("Couldn't connect. Check your Firebase setup."); }
+  });
+
+  $("leaveBtn").addEventListener("click", () => {
+    try { localStorage.removeItem("dawg"); } catch {}
+    unsubs.forEach(u => u()); unsubs = []; me = null; show("join");
+  });
+
+  for (const t of ["Board","Mine","Sent"]) $("tab"+t).addEventListener("click", () => { tab = t; renderTabs(); });
+
+  $("presets").innerHTML = PRESETS.map((p,i) => `<button type="button" data-i="${i}">${esc(p)}</button>`).join("");
+  $("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) $("chText").value = PRESETS[b.dataset.i]; });
+  $("minus").addEventListener("click", () => { pts = Math.max(1, pts-1); $("ptsOut").textContent = pts; });
+  $("plus").addEventListener("click", () => { pts = Math.min(50, pts+1); $("ptsOut").textContent = pts; });
+  $("cancelSheet").addEventListener("click", () => $("sheet").close());
+
+  $("board").addEventListener("click", e => {
+    const r = e.target.closest("[data-id]"); if (!r) return;
+    const id = r.dataset.id; if (id === me.id) return toast("You can't challenge yourself, dawg");
+    target = id; pts = 3; $("ptsOut").textContent = pts; $("chText").value = "";
+    $("targetName").textContent = players[id]?.name || "";
+    $("sheet").showModal();
+  });
+
+  $("chForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = $("chText").value.trim(); if (!text || !target) return;
+    $("sendBtn").disabled = true;
+    try {
+      await addDoc(collection(db, "groups", me.group, "challenges"), {
+        from: me.id, fromName: me.name, to: target, toName: players[target]?.name || target,
+        text, points: pts, status: "pending", created: serverTimestamp(), updated: serverTimestamp()
+      });
+      $("sheet").close(); toast("Challenge sent to " + (players[target]?.name || target));
+    } catch (err) { console.error(err); toast("Didn't send. Try again."); }
+    $("sendBtn").disabled = false;
+  });
+
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const ref = doc(db, "groups", me.group, "challenges", b.dataset.c);
+    const act = b.dataset.act; b.disabled = true;
+    try {
+      if (act === "accept") await updateDoc(ref, { status: "accepted", updated: serverTimestamp() });
+      if (act === "decline") await updateDoc(ref, { status: "declined", updated: serverTimestamp() });
+      if (act === "cancel") await updateDoc(ref, { status: "cancelled", updated: serverTimestamp() });
+      if (act === "done") {
+        await runTransaction(db, async tx => {
+          const s = await tx.get(ref);
+          if (!s.exists() || s.data().status !== "accepted") throw new Error("not accepted");
+          tx.update(ref, { status: "done", updated: serverTimestamp() });
+          tx.update(doc(db, "groups", me.group, "players", s.data().to), { points: increment(s.data().points) });
+        });
+        toast("Points banked 🐾");
+      }
+    } catch (err) { console.error(err); toast("That didn't work. Try again."); b.disabled = false; }
+  });
+}
+
+function start(){
+  show("app");
+  $("meName").textContent = me.name + " · " + me.group;
+  unsubs.forEach(u => u());
+  unsubs = [
+    onSnapshot(collection(db, "groups", me.group, "players"), s => {
+      players = {}; s.forEach(d => players[d.id] = d.data()); render();
+    }, err => { console.error(err); toast("Lost connection to the database"); }),
+    onSnapshot(query(collection(db, "groups", me.group, "challenges"), orderBy("created","desc"), limit(300)), s => {
+      challenges = s.docs.map(d => ({ id: d.id, ...d.data() })); render();
+    }, err => console.error(err))
+  ];
+}
+
+function renderTabs(){
+  for (const t of ["Board","Mine","Sent"]) {
+    $("tab"+t).setAttribute("aria-selected", tab===t);
+    $("view"+t).classList.toggle("hide", tab!==t);
+  }
+}
+
+function card(c, mode){
+  const other = mode === "mine" ? "From " + esc(c.fromName) : "To " + esc(c.toName);
+  const label = {pending:"Waiting", accepted:"Accepted", done:"Done", declined:"Declined", cancelled:"Cancelled"}[c.status] || c.status;
+  let acts = "";
+  if (mode === "mine" && c.status === "pending") acts = `<button class="btn" data-act="accept" data-c="${esc(c.id)}">Accept</button><button class="danger" data-act="decline" data-c="${esc(c.id)}">Bottle it</button>`;
+  if (mode === "mine" && c.status === "accepted") acts = `<button class="btn" data-act="done" data-c="${esc(c.id)}">I did it</button>`;
+  if (mode === "sent" && c.status === "pending") acts = `<button class="ghost" data-act="cancel" data-c="${esc(c.id)}">Take it back</button>`;
+  return `<div class="ch ${esc(c.status)}">
+    <div class="meta"><span>${other} · ${ago(c.created)}</span><span class="badge">${Number(c.points)||0} pts</span></div>
+    <p>${esc(c.text)}</p>
+    <div class="meta" style="margin-bottom:${acts?10:0}px"><span>${esc(label)}</span></div>
+    ${acts ? `<div class="acts">${acts}</div>` : ""}
+  </div>`;
+}
+
+function render(){
+  if (!me) return;
+  const list = Object.entries(players).sort((a,b) => (b[1].points||0)-(a[1].points||0) || a[1].name.localeCompare(b[1].name));
+  const top = Math.max(1, ...list.map(([,p]) => p.points||0));
+  const active = id => challenges.filter(c => c.to===id && c.status==="accepted").length;
+  $("board").innerHTML = list.length ? list.map(([id,p],i) => `
+    <button class="row ${i===0 && (p.points||0)>0 ? "first" : ""}" data-id="${esc(id)}">
+      <span class="rank">${i+1}</span>
+      <span class="av" style="background:${colorFor(id)}">${esc(p.name[0]?.toUpperCase())}</span>
+      <span class="who"><strong>${esc(p.name)}${id===me.id?" (you)":""}</strong>
+        <span class="sub">${i===0 && (p.points||0)>0 ? "Top dog" : active(id) ? active(id)+" challenge"+(active(id)>1?"s":"")+" on" : "Tap to challenge"}</span>
+        <span class="bar"><i style="width:${Math.round(100*(p.points||0)/top)}%"></i></span></span>
+      <span class="pts">${p.points||0}</span>
+    </button>`).join("") : `<div class="empty">Nobody here yet. Send your mates the link and group code.</div>`;
+
+  $("mePts").textContent = players[me.id]?.points || 0;
+
+  const mine = challenges.filter(c => c.to===me.id && c.status!=="cancelled");
+  const open = mine.filter(c => c.status==="pending" || c.status==="accepted");
+  const dot = mine.filter(c => c.status==="pending").length;
+  $("mineDot").textContent = dot; $("mineDot").classList.toggle("hide", !dot);
+  $("viewMine").innerHTML = mine.length
+    ? (open.length ? `<div class="sec" style="margin-top:0">Open</div>` + open.map(c=>card(c,"mine")).join("") : "")
+      + (mine.length>open.length ? `<div class="sec">Finished</div>` + mine.filter(c=>!open.includes(c)).map(c=>card(c,"mine")).join("") : "")
+    : `<div class="empty">No challenges yet. Suspiciously quiet.</div>`;
+
+  const sent = challenges.filter(c => c.from===me.id);
+  $("viewSent").innerHTML = sent.length ? sent.map(c=>card(c,"sent")).join("") : `<div class="empty">You haven't challenged anyone yet. Go to Leaderboard and tap a mate.</div>`;
+
+  const verbs = {pending:"challenged", accepted:"accepted", done:"completed", declined:"bottled"};
+  $("feed").innerHTML = challenges.filter(c => verbs[c.status]).slice(0,8).map(c =>
+    c.status==="pending" ? `<div class="feed"><b>${esc(c.fromName)}</b> challenged <b>${esc(c.toName)}</b>: ${esc(c.text)} (${Number(c.points)||0})</div>`
+    : `<div class="feed"><b>${esc(c.toName)}</b> ${verbs[c.status]}: ${esc(c.text)}${c.status==="done"?` <b style="color:var(--ball)">+${Number(c.points)||0}</b>`:""}</div>`
+  ).join("") || `<div class="feed">Nothing yet.</div>`;
+  renderTabs();
+}
+</script>
+</body>
+</html>
