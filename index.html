@@ -53,7 +53,7 @@ label{display:block;font-weight:600;margin:14px 0 6px;color:var(--mute);font-siz
   <div class="hero">
     <div class="wrap">
       <h1>Dawg<br>Points</h1>
-      <p>Set your mates challenges. Earn points. Be top dog.</p>
+      <p>who da big dawg</p>
     </div>
     <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#121212"/><circle cx="100" cy="100" r="84" fill="#8c5590"/><path d="M28 60c40 24 40 56 0 80M172 60c-40 24-40 56 0 80" stroke="#f4f1ea" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
   </div>
@@ -62,7 +62,7 @@ label{display:block;font-weight:600;margin:14px 0 6px;color:var(--mute);font-siz
     <input id="nameIn" maxlength="20" autocomplete="nickname" placeholder="e.g. Leah" required>
     <label for="groupIn">Group code</label>
     <input id="groupIn" maxlength="24" placeholder="e.g. friday" required>
-    <p class="muted" style="font-size:14px;margin:8px 0 0">Everyone types the same group code. Use your same name to get back in on another phone.</p>
+    <p class="muted" style="font-size:14px;margin:8px 0 0">Everyone type the same group code</p>
     <button class="btn" type="submit">Let's go</button>
   </form>
 </section>
@@ -133,7 +133,7 @@ main{padding:18px 0 60px}
   </header>
   <main class="wrap">
     <div id="viewBoard">
-      <p class="hint">Tap a mate to set them a challenge.</p>
+      <p class="hint">Tap a bih and set a challenge.</p>
       <div id="board"></div>
       <div class="sec">Latest</div>
       <div id="feed"></div>
@@ -141,14 +141,14 @@ main{padding:18px 0 60px}
     </div>
     <div id="viewMine" class="hide">
       <div class="sec" style="margin-top:0">Tick off</div>
-      <p class="hint">Happened to you? Tap it to claim the points. You can claim the same one more than once.</p>
+      <p class="hint">tick off yourself as you go (no cheating or leah will get you)</p>
       <div id="bonuses"></div>
       <div id="myTicks"></div>
       <div id="mineList"></div>
     </div>
     <div id="viewSent" class="hide"></div>
     <div id="viewSnitch" class="hide">
-      <p class="hint">Saw something? Pick who, pick the foul. Points come off straight away.</p>
+      <p class="hint">snitch on yo bitches</p>
       <div class="sec" style="margin-top:0">Who</div>
       <div class="chips" id="snitchWho"></div>
       <div class="sec">Foul</div>
@@ -218,24 +218,25 @@ const COLORS = ["#a46fa6","#ff5a36","#5ad1ff","#ffb4e0","#ffd23f","#d9b8ff","#c9
 const colorFor = id => COLORS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0) % COLORS.length];
 // ====== FOULS for the Snitch tab: edit, add or remove ======
 const FOULS = [
-  { name: "Got sick and died off", points: -5 },
+  { name: "Got sick and died off", points: -4 },
   { name: "Got denied from a bar", points: -2 },
   { name: "Hit 67", points: -1 }
 ];
 // ====== TICK-OFFS: things you claim yourself as the night goes on ======
 const BONUSES = [
-  { name: "Drink bought for you", points: 2 },
-  { name: "Find a James", points: 2 },
+  { name: "Drink bought for you", points: 1 },
+  { name: "Find a James", points: 1 },
+  { name: "Got sick but still going", points: 1 },
   { name: "Pass CCS exam", points: 6 },
   { name: "Convince Sean to come out", points: 3 },
 ];
 // ====== SAMPLE CHALLENGES: the quick-pick buttons when setting a challenge ======
 const PRESETS = [
   { text: "Challenge a stranger to a race", points: 3 },
-  { text: "Get a stranger to teach you a dance move", points: 3 },
-  { text: "Order a drink in an accent", points: 2 },
-  { text: "Get the DJ to play a song", points: 4 },
-  { text: "Do 10 push-ups right now", points: 2 },
+  { text: "Get a stranger to teach you a dance move", points: 2 },
+  { text: "Wear jumper inside out for an hour", points: 2 },
+  { text: "Pretend you recognise someone and start a convo", points: 4 },
+  { text: "Do 10 push-ups", points: 2 },
   { text: "Start a conga line", points: 5 }
 ];
 
